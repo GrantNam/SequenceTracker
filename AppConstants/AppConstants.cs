@@ -14,24 +14,6 @@ namespace SequenceTracker
         //-------------------------------------------------------------------------------------------
         public static readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>()
         {   
-            //Search Bar
-            //-----------------------------------------------------
-            { "SEARCH_BAR_BACKGROUND", Color.White },
-            { "SEARCH_BAR_TITLE_PANEL_BACKGROUND", ColorTranslator.FromHtml("#0a398a")},
-            { "SEARCH_BAR_TITLE_PANEL_BORDER", ColorTranslator.FromHtml("#0a398a") },
-            { "SEARCH_BAR_BORDER", Color.LightGray },
-            {"SEARCH_BAR_TITLE_PANEL_FONT", Color.White },
-
-            //Display Panel
-            //-------------------------------------------------------
-            { "DISPLAY_PANEL_BACKGROUND", Color.White },
-
-
-            //TABS
-            { "TAB_BACKGROUND", ColorTranslator.FromHtml("#506e9b") },
-            { "TAB_FONT", Color.White },
-            { "TAB_BORDER", ColorTranslator.FromHtml("#0a398a") },
-            { "TAB_BORDER_SELECTED", Color.White },
 
             //Graphs
             //--------------------------------------------------------
@@ -42,24 +24,12 @@ namespace SequenceTracker
             { "LINE_2_CARTYPE_1", ColorTranslator.FromHtml("#043f77")},
             { "LINE_2_CARTYPE_2", ColorTranslator.FromHtml("#f7ac07")},
             { "LINE_2_CARTYPE_3", ColorTranslator.FromHtml("#ff00ff")},
-            { "LINE_2_TOTAL", ColorTranslator.FromHtml("#008140")}
-        };
-
-        public static readonly Dictionary<string, Pen> Pens = new Dictionary<string, Pen>()
-        {
-            { "SEARCH_BAR_BORDER", new Pen(AppConstants.Colors["SEARCH_BAR_BORDER"], 2)},
-            { "SEARCH_BAR_TITLE_PANEL_BORDER", new Pen(AppConstants.Colors["SEARCH_BAR_TITLE_PANEL_BORDER"], 2)}
+            { "LINE_2_TOTAL", ColorTranslator.FromHtml("#008140")},
+            { "TOTAL", ColorTranslator.FromHtml("#34ebc3")}
         };
 
         public static readonly Dictionary<string, Font> Fonts = new Dictionary<string, Font>()
         {   
-            //Search Bar
-            //----------------------------------------------------------------------------------------------------
-            { "TAB_CLOSE_BUTTON", new Font(new FontFamily("Arial"), 14, FontStyle.Bold, GraphicsUnit.Pixel)},
-            { "SEARCH_BAR_TITLE_PANEL", new Font(new FontFamily("Arial"), 18, FontStyle.Bold, GraphicsUnit.Pixel)},
-            { "SEARCH_BAR_H1", new Font(new FontFamily("Arial"), 16, FontStyle.Bold, GraphicsUnit.Pixel)},
-            { "SEARCH_BAR_H2", new Font(new FontFamily("Arial"), 14, FontStyle.Regular, GraphicsUnit.Pixel)},
-
             //DGV
             //-------------------------------------------------------------------------------------------------
             { "TABLE_HEADER", new Font(new FontFamily("Arial"), 14, FontStyle.Bold, GraphicsUnit.Pixel)},
@@ -76,15 +46,14 @@ namespace SequenceTracker
             { LINE.DOOR_2, "P375"}
         };
 
-        public static Dictionary<int, string> CarTypes_Line_1 = new Dictionary<int, string>()
+        public static Dictionary<string, string> CARTYPES = new Dictionary<string, string>()
         {
-        };
-        public static Dictionary<int, string> CarTypes_Line_2 = new Dictionary<int, string>()
-        {
-        };
-
-        public static readonly Dictionary<string, string> dgvHeader = new Dictionary<string, string>()
-        {
+            { "LINE1_CARTYPE1", "LINE1_CARTYPE1"},
+            { "LINE1_CARTYPE2", "LINE1_CARTYPE2"},
+            { "LINE1_CARTYPE3", "LINE1_CARTYPE3"},
+            { "LINE2_CARTYPE1", "LINE2_CARTYPE1"},
+            { "LINE2_CARTYPE2", "LINE2_CARTYPE2"},
+            { "LINE2_CARTYPE3", "LINE2_CARTYPE3"}
         };
 
         public static readonly Dictionary<string,int> ProductionTime = new Dictionary<string, int>()

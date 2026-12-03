@@ -96,32 +96,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppConstants\AppConstants.cs" />
-    <Compile Include="DataManager\DataManager_AutoUpdate.cs" />
-    <Compile Include="DataManager\Repositories\iDataRepository.cs" />
-    <Compile Include="DataManager\Repositories\DailySequenceCountRepository.cs" />
-    <Compile Include="DataManager\Repositories\HourlySequenceCountRepository.cs" />
-    <Compile Include="EventManager\EventManager.cs" />
-    <Compile Include="UI\UserControls\DisplayPanel_AutoUpdate.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UI\Windows\DailyDetailWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\Windows\DailyDetailWindow.Designer.cs">
-      <DependentUpon>DailyDetailWindow.cs</DependentUpon>
-    </Compile>
+    <Compile Include="DataManager\AutoRefreshService.cs" />
+    <Compile Include="EventManager\EventClass\AutoRefreshRequestedEvent.cs" />
+    <Compile Include="EventManager\EventClass\DailySequenceUpdatedEvent.cs" />
+    <Compile Include="EventManager\EventAggregator.cs" />
+    <Compile Include="EventManager\IEventAggregator.cs" />
+    <Compile Include="EventManager\EventClass\DailySequenceRequestedEvent.cs" />
+    <Compile Include="EventManager\EventClass\HourlySequenceRequestedEvent.cs" />
+    <Compile Include="EventManager\EventClass\HourlySequenceUpdatedEvent.cs" />
     <Compile Include="UI\UserControls\DataGridView_DB.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="DataManager\DataManager.cs" />
-    <Compile Include="UI\UserControls\DisplayPanel.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="DataManager\Filter.cs" />
     <Compile Include="OracleManager\OracleManager.cs" />
-    <Compile Include="UI\UserControls\SearchBar.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="UI\Windows\MainWindow.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -139,17 +126,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="UI\UserControls\DisplayPanel.resx">
-      <DependentUpon>DisplayPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\Windows\DailyDetailWindow.resx">
-      <DependentUpon>DailyDetailWindow.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UI\Windows\MainWindow.resx">
       <DependentUpon>MainWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\UserControls\SearchBar.resx">
-      <DependentUpon>SearchBar.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Oracle.DataAccess.Common.Configuration.Section.xsd">
       <SubType>Designer</SubType>
@@ -158,6 +136,7 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\DataManager.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
