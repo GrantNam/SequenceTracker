@@ -36,16 +36,6 @@ namespace SequenceTracker
             { "TABLE_TAB", new Font(new FontFamily("Arial"), 12, FontStyle.Bold, GraphicsUnit.Pixel)}
         };
 
-        public static readonly Dictionary<LINE, string> Lines = new Dictionary<LINE, string>()
-        {
-            { LINE.FINAL_1, "P370"},
-            { LINE.FINAL_2, "P375"},
-            { LINE.TRIM_1, "P370"},
-            { LINE.TRIM_2, "P375"},
-            { LINE.DOOR_1, "P370"},
-            { LINE.DOOR_2, "P375"}
-        };
-
         public static Dictionary<string, string> CARTYPES = new Dictionary<string, string>()
         {
             { "LINE1_CARTYPE1", "LINE1_CARTYPE1"},
@@ -61,17 +51,5 @@ namespace SequenceTracker
             { "PRODUCTION_START", 6},
             { "PRODUCTION_END", 25}
         };
-    }
-
-    //Enumerators
-    //---------------------------------------------------------------------------------------------------
-    internal enum LINE
-    {
-        FINAL_1 = 1,
-        FINAL_2 = 2,
-        TRIM_1 = 3,
-        TRIM_2 = 4,
-        DOOR_1 = 5,
-        DOOR_2 = 6
     }
 }

@@ -54,16 +54,16 @@ namespace SequenceTracker
         //-----------------------------------------------
         internal void Start()
         {
-            _workerThread = new Thread(threadWork);
+            _workerThread = new Thread(ThreadWork);
             threadRunning = true;
             _workerThread.Start();
         }
-        internal void stop()
+        internal void Stop()
         {
             threadRunning = false;
             _workerThread.Abort();
         }
-        internal void threadWork()
+        internal void ThreadWork()
         {
             Action task;
 
@@ -79,7 +79,7 @@ namespace SequenceTracker
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"[{nameof(threadWork)}] {ex.Message}");
+                        Console.WriteLine($"[{nameof(ThreadWork)}] {ex.Message}");
                     }
                 }
 
@@ -92,7 +92,7 @@ namespace SequenceTracker
             _oracleSignal.Set();
         }
 
-        public void addTask(Action task)
+        public void AddTask(Action task)
         {
             if (!threadRunning)
             {
@@ -101,19 +101,19 @@ namespace SequenceTracker
             taskQueue.Enqueue(task);
             Signal();
         }
-        internal void getDataEnqueue(string SQL, OracleParameter[] parameters, string oracleSchema, Action<DataTable> callback)
+        internal void GetDataEnqueue(string SQL, OracleParameter[] parameters, string oracleSchema, Action<DataTable> callback)
         {
             Action task = () =>
             {
                 DataTable callbackData = new DataTable();
 
-                callback(getData(SQL, parameters, oracleSchema));
+                callback(GetData(SQL, parameters, oracleSchema));
             };
 
-            addTask(task);
+            AddTask(task);
         }
 
-        internal DataTable getData(string SQL, OracleParameter[] parameters, string oracleSchema)
+        internal DataTable GetData(string SQL, OracleParameter[] parameters, string oracleSchema)
         {
             DataTable _dataTable = new DataTable();
 
@@ -139,12 +139,12 @@ namespace SequenceTracker
             }
             catch (OracleException ex)
             {
-                Console.WriteLine($"[{nameof(getData)}] {ex.Message}");
+                Console.WriteLine($"[{nameof(GetData)}] {ex.Message}");
             }
 
             return _dataTable;
         }
-        internal bool isTaskQueueEmpty()
+        internal bool IsEmptyTaskQueue()
         {
             if(taskQueue == null)
             {

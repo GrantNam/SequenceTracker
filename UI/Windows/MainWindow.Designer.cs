@@ -17,6 +17,13 @@
             {
                 components.Dispose();
             }
+
+            if (OracleManager.Instance.threadRunning)
+            {
+                OracleManager.Instance.threadRunning = false;
+                OracleManager.Instance.Stop();
+            }
+
             base.Dispose(disposing);
         }
 
@@ -36,7 +43,6 @@
             this.lblStartDate = new System.Windows.Forms.Label();
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
-            this.pnlTitle = new System.Windows.Forms.Panel();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tbpDailySequence = new System.Windows.Forms.TabPage();
             this.dgvDailySequence = new SequenceTracker.DataGridView_DB();
@@ -44,6 +50,8 @@
             this.dgvHourlySequence = new SequenceTracker.DataGridView_DB();
             this.dataManagerBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.dataManagerBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.pnlTitle = new System.Windows.Forms.Panel();
             this.pnlSearchBar.SuspendLayout();
             this.tabMain.SuspendLayout();
             this.tbpDailySequence.SuspendLayout();
@@ -52,6 +60,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvHourlySequence)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataManagerBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataManagerBindingSource1)).BeginInit();
+            this.pnlTitle.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSearchBar
@@ -77,7 +86,7 @@
             this.btnSearch.TabIndex = 4;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = true;
-            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            this.btnSearch.Click += new System.EventHandler(this.BtnSearch_Click);
             // 
             // chkAutoRefresh
             // 
@@ -88,7 +97,7 @@
             this.chkAutoRefresh.TabIndex = 3;
             this.chkAutoRefresh.Text = "Auto Refresh";
             this.chkAutoRefresh.UseVisualStyleBackColor = true;
-            this.chkAutoRefresh.CheckedChanged += new System.EventHandler(this.chkAutoRefresh_CheckedChanged);
+            this.chkAutoRefresh.CheckedChanged += new System.EventHandler(this.ChkAutoRefresh_CheckedChanged);
             // 
             // lblEndDate
             // 
@@ -121,15 +130,6 @@
             this.dtpStartDate.Name = "dtpStartDate";
             this.dtpStartDate.Size = new System.Drawing.Size(200, 21);
             this.dtpStartDate.TabIndex = 1;
-            // 
-            // pnlTitle
-            // 
-            this.pnlTitle.BackColor = System.Drawing.SystemColors.MenuHighlight;
-            this.pnlTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTitle.Location = new System.Drawing.Point(0, 0);
-            this.pnlTitle.Name = "pnlTitle";
-            this.pnlTitle.Size = new System.Drawing.Size(901, 30);
-            this.pnlTitle.TabIndex = 0;
             // 
             // tabMain
             // 
@@ -192,6 +192,30 @@
             // 
             this.dataManagerBindingSource1.DataSource = typeof(SequenceTracker.DataManager);
             // 
+            // lblTitle
+            // 
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTitle.Font = new System.Drawing.Font("굴림", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.lblTitle.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(901, 30);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "Sequence Tracker";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.UseWaitCursor = true;
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
+            // 
+            // pnlTitle
+            // 
+            this.pnlTitle.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            this.pnlTitle.Controls.Add(this.lblTitle);
+            this.pnlTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTitle.Location = new System.Drawing.Point(0, 0);
+            this.pnlTitle.Name = "pnlTitle";
+            this.pnlTitle.Size = new System.Drawing.Size(901, 30);
+            this.pnlTitle.TabIndex = 0;
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -210,6 +234,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvHourlySequence)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataManagerBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataManagerBindingSource1)).EndInit();
+            this.pnlTitle.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -223,7 +248,6 @@
         private System.Windows.Forms.Label lblStartDate;
         private System.Windows.Forms.DateTimePicker dtpEndDate;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
-        private System.Windows.Forms.Panel pnlTitle;
         private System.Windows.Forms.TabControl tabMain;
         private System.Windows.Forms.TabPage tbpDailySequence;
         private System.Windows.Forms.TabPage tbpHourlySequence;
@@ -231,6 +255,8 @@
         private DataGridView_DB dgvHourlySequence;
         private System.Windows.Forms.BindingSource dataManagerBindingSource;
         private System.Windows.Forms.BindingSource dataManagerBindingSource1;
+        private System.Windows.Forms.Panel pnlTitle;
+        private System.Windows.Forms.Label lblTitle;
     }
 }
 

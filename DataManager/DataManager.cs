@@ -52,7 +52,7 @@ namespace SequenceTracker
 
             (_oracleQuerry, _parameters) = GetCarTypes();
 
-            OracleManager.Instance.getDataEnqueue(_oracleQuerry, _parameters, "WCS", InitializeDailySequenceCount);
+            OracleManager.Instance.GetDataEnqueue(_oracleQuerry, _parameters, "WCS", InitializeDailySequenceCount);
         }
 
         internal void Subscribe()
@@ -70,7 +70,7 @@ namespace SequenceTracker
 
 			(_oracleQuerry, _parameters) = GetDailySequenceCount(searchRequestedEvent._startDate, searchRequestedEvent._endDate);
 
-			OracleManager.Instance.getDataEnqueue(_oracleQuerry, _parameters, "WCS", UpdateDailySequenceCount);
+			OracleManager.Instance.GetDataEnqueue(_oracleQuerry, _parameters, "WCS", UpdateDailySequenceCount);
         }
 
 		internal void OnHourlySequenceRequested(HourlySequenceRequestedEvent hourlySequenceRequestedEvent)
@@ -79,7 +79,7 @@ namespace SequenceTracker
 			OracleParameter[] _parameters;
             (_oracleQuerry, _parameters) = GetHourlySequenceCount(hourlySequenceRequestedEvent._prodDate);
 
-            OracleManager.Instance.getDataEnqueue(_oracleQuerry, _parameters, "WCS", UpdateHourlySequenceCount);
+            OracleManager.Instance.GetDataEnqueue(_oracleQuerry, _parameters, "WCS", UpdateHourlySequenceCount);
         }
         #endregion
         #region SQL Querries

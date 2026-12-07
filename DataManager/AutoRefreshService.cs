@@ -64,8 +64,6 @@ namespace SequenceTracker
             {
                 _timerCheckInterval = 1000;
             }
-
-            Initialize();
         }
         #endregion
 
@@ -96,7 +94,7 @@ namespace SequenceTracker
                 }
                 else
                 {
-                    if (OracleManager.Instance.isTaskQueueEmpty())
+                    if (OracleManager.Instance.IsEmptyTaskQueue())
                     {
                         EventAggregator.Instance.Publish(new AutoRefreshRequestedEvent());
                     }

@@ -31,3 +31,6 @@ using System.Runtime.InteropServices;
 //
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
+
+// Lets the SequenceTracker.Tests project call internal classes (DataManager, EventAggregator, ...).
+[assembly: InternalsVisibleTo("SequenceTracker.Tests")]

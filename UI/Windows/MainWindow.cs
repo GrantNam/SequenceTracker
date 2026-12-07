@@ -78,7 +78,7 @@ namespace SequenceTracker
 
         #region Event Handlers
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private void BtnSearch_Click(object sender, EventArgs e)
         {
             Console.WriteLine("Search Btn Pressed");
 
@@ -147,6 +147,9 @@ namespace SequenceTracker
                 dgvHourlySequence.Columns["TOTAL"].DefaultCellStyle.BackColor = AppConstants.Colors["TOTAL"];
             }
 
+            string tabPageName = $"Hourly Sequence - [{_hourlySequenceProdDate}]";
+            tabMain.TabPages["tbpHourlySequence"].Text = tabPageName;
+
             if (!DataManager.Instance._autoRefreshService.autoRefreshEnabled)
             {
                 tabMain.SelectTab("tbpHourlySequence");
@@ -161,10 +164,15 @@ namespace SequenceTracker
         }
         #endregion
 
-        private void chkAutoRefresh_CheckedChanged(object sender, EventArgs e)
+        private void ChkAutoRefresh_CheckedChanged(object sender, EventArgs e)
         {
             dtpEndDate.Enabled = !chkAutoRefresh.Checked;
             DataManager.Instance._autoRefreshService.autoRefreshEnabled = chkAutoRefresh.Checked;
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

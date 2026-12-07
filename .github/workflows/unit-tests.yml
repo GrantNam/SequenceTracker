@@ -1,0 +1,40 @@
+name: Unit Tests
+
+on:
+  push:                 # every commit pushed to any branch
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:    # adds a "Run workflow" button on the Actions tab
+
+jobs:
+  test:
+    # .NET Framework 4.8 + WinForms only builds on Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Set up NuGet
+        uses: nuget/setup-nuget@v2
+
+      # The app uses packages.config, which `dotnet restore` ignores.
+      # nuget.exe restores both packages.config (app) and PackageReference (tests).
+      - name: Restore NuGet packages
+        run: nuget restore SequenceTracker.sln
+
+      - name: Build
+        run: msbuild SequenceTracker.sln /p:Configuration=Release /m /v:minimal
+
+      - name: Run unit tests
+        run: dotnet test SequenceTracker.Tests\SequenceTracker.Tests.csproj --no-build --configuration Release --logger "console;verbosity=normal" --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()     # keep the report even when tests fail
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results
+          path: SequenceTracker.Tests/TestResults/*.trx
