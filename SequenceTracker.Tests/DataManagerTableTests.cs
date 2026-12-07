@@ -182,6 +182,48 @@ namespace SequenceTracker.Tests
         }
 
         [Fact]
+        public void UpdateHourlySequenceCount_Null_KeepsOldDataAndDoesNotPublish()
+        {
+            var dataManager = new DataManager();
+            DataTable dt = new DataTable();
+
+            dt.Columns.Add("Time", typeof(string));
+            dt.Columns.Add("LINE1_CARTYPE1", typeof(int));
+            dt.Columns.Add("LINE1_CARTYPE2", typeof(int));
+            dt.Columns.Add("LINE1_CARTYPE3", typeof(int));
+            dt.Columns.Add("LINE1_Total", typeof(int));
+            dt.Columns.Add("LINE2_CARTYPE1", typeof(int));
+            dt.Columns.Add("LINE2_CARTYPE2", typeof(int));
+            dt.Columns.Add("LINE2_CARTYPE3", typeof(int));
+            dt.Columns.Add("LINE2_Total", typeof(int));
+            dt.Columns.Add("TOTAL", typeof(int));
+
+            dt.Rows.Add("06:00 - 07:00", 5, 0, 0, 5, 1, 2, 0, 3, 0);
+
+            dataManager.UpdateHourlySequenceCount(dt);
+
+            DataTable before = dataManager._hourlySequenceCount;
+
+            int published = 0;
+
+            Action<HourlySequenceUpdatedEvent> handler = e => { published++; };
+
+            EventAggregator.Instance.Subscribe(handler);
+
+            try
+            {
+                dataManager.UpdateHourlySequenceCount(null);
+            }
+            finally
+            {
+                EventAggregator.Instance.Unsubscribe(handler);
+            }
+
+            Assert.Same(before, dataManager._hourlySequenceCount);
+            Assert.Equal(0, published);
+        }
+
+        [Fact]
         public void UpdateHourlySequenceCount_RenamesColumns_AndPublishesHourlyEvent()
         {
             var dataManager = new DataManager();
