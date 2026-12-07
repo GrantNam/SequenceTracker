@@ -24,12 +24,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SequenceTracker.csproj" />
+  </ItemGroup>
 
-    <!-- Tests use OracleParameter directly. Point at the same package the app restores
-         (packages.config -> ..\packages) so both assemblies load the identical version. -->
-    <Reference Include="Oracle.ManagedDataAccess">
-      <HintPath>..\packages\Oracle.ManagedDataAccess.23.26.400\lib\net472\Oracle.ManagedDataAccess.dll</HintPath>
-    </Reference>
+  <ItemGroup>
+    <!-- Same version as the app's packages.config. A PackageReference (not a plain DLL Reference)
+         makes NuGet also bring Oracle's own dependencies, e.g. System.Threading.Tasks.Extensions,
+         into the test output folder. Keep this version in sync with packages.config. -->
+    <PackageReference Include="Oracle.ManagedDataAccess" Version="23.26.400" />
   </ItemGroup>
 
 </Project>
