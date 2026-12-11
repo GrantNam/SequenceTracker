@@ -70,7 +70,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void InitializeDailySequenceCount_MapsEachCarTypeRowToDisplayName()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             dataManager.InitializeDailySequenceCount(CarTypeRows(
                 ("1", 1, "Line1-NE"),
@@ -85,7 +85,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void InitializeDailySequenceCount_EmptyResult_LeavesMapUnchanged()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             dataManager.InitializeDailySequenceCount(CarTypeRows());
 
@@ -95,7 +95,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateDailySequenceCount_RenamesCarTypeColumns_AndKeepsOthers()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             dataManager.InitializeDailySequenceCount(CarTypeRows(
                 ("1", 1, "Line1-A"), ("1", 2, "Line1-B"), ("1", 3, "Line1-C"),
                 ("2", 1, "Line2-A"), ("2", 2, "Line2-B"), ("2", 3, "Line2-C")));
@@ -116,7 +116,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateDailySequenceCount_KeepsRowValues()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             dataManager.UpdateDailySequenceCount(DailyCountTable());
 
@@ -129,7 +129,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateDailySequenceCount_StoresACopy_NotTheCallersTable()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             var input = DailyCountTable();
 
             dataManager.UpdateDailySequenceCount(input);
@@ -142,7 +142,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateDailySequenceCount_PublishesDailySequenceUpdatedEvent()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             int published = 0;
             Action<DailySequenceUpdatedEvent> handler = e => published++;
             EventAggregator.Instance.Subscribe(handler);
@@ -161,7 +161,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateDailySequenceCount_Null_KeepsOldDataAndDoesNotPublish()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             dataManager.UpdateDailySequenceCount(DailyCountTable());
             DataTable before = dataManager._dailySequenceCount;
 
@@ -184,7 +184,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateHourlySequenceCount_Null_KeepsOldDataAndDoesNotPublish()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             DataTable dt = new DataTable();
 
             dt.Columns.Add("Time", typeof(string));
@@ -226,7 +226,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void UpdateHourlySequenceCount_RenamesColumns_AndPublishesHourlyEvent()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
             dataManager.InitializeDailySequenceCount(CarTypeRows(("2", 2, "Line2-B")));
 
             var input = new DataTable();

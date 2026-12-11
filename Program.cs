@@ -16,7 +16,7 @@ namespace SequenceTracker
         {   
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(MainWindow.Instance);
+            Application.Run(new MainForm());
         }
     }
 }

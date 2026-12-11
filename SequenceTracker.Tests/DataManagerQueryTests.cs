@@ -17,7 +17,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void GetDailySequenceCount_FormatsDatesAsYyyyMMdd()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             var (sql, parameters) = dataManager.GetDailySequenceCount(
                 new DateTime(2026, 3, 5, 14, 30, 0),
@@ -32,7 +32,7 @@ namespace SequenceTracker.Tests
         public void GetDailySequenceCount_SqlUsesEveryBindVariable()
         {
             // BindByName = true in OracleManager, so every parameter must appear in the SQL by name.
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             var (sql, parameters) = dataManager.GetDailySequenceCount(DateTime.Today, DateTime.Today);
 
@@ -45,7 +45,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void GetHourlySequenceCount_UsesProductionWindowFromAppConstants()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             var (sql, parameters) = dataManager.GetHourlySequenceCount(20261207);
 
@@ -58,7 +58,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void GetHourlySequenceCount_SqlUsesEveryBindVariable()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             var (sql, parameters) = dataManager.GetHourlySequenceCount(20261207);
 
@@ -71,7 +71,7 @@ namespace SequenceTracker.Tests
         [Fact]
         public void GetCarTypes_HasNoParameters_AndReadsBothLines()
         {
-            var dataManager = new DataManager();
+            var dataManager = new Service();
 
             var (sql, parameters) = dataManager.GetCarTypes();
 
