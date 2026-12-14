@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlSearchBar = new System.Windows.Forms.Panel();
             this.btnSearch = new System.Windows.Forms.Button();
             this.chkAutoRefresh = new System.Windows.Forms.CheckBox();
@@ -64,12 +66,12 @@
             this.pnlSearchBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlSearchBar.Location = new System.Drawing.Point(0, 0);
             this.pnlSearchBar.Name = "pnlSearchBar";
-            this.pnlSearchBar.Size = new System.Drawing.Size(1164, 159);
+            this.pnlSearchBar.Size = new System.Drawing.Size(1074, 121);
             this.pnlSearchBar.TabIndex = 0;
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(977, 71);
+            this.btnSearch.Location = new System.Drawing.Point(899, 51);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(133, 50);
             this.btnSearch.TabIndex = 6;
@@ -80,7 +82,7 @@
             // chkAutoRefresh
             // 
             this.chkAutoRefresh.AutoSize = true;
-            this.chkAutoRefresh.Location = new System.Drawing.Point(740, 90);
+            this.chkAutoRefresh.Location = new System.Drawing.Point(746, 69);
             this.chkAutoRefresh.Name = "chkAutoRefresh";
             this.chkAutoRefresh.Size = new System.Drawing.Size(96, 16);
             this.chkAutoRefresh.TabIndex = 5;
@@ -90,7 +92,7 @@
             // lblEndDate
             // 
             this.lblEndDate.AutoSize = true;
-            this.lblEndDate.Location = new System.Drawing.Point(390, 90);
+            this.lblEndDate.Location = new System.Drawing.Point(396, 69);
             this.lblEndDate.Name = "lblEndDate";
             this.lblEndDate.Size = new System.Drawing.Size(56, 12);
             this.lblEndDate.TabIndex = 4;
@@ -99,7 +101,7 @@
             // lblStartDate
             // 
             this.lblStartDate.AutoSize = true;
-            this.lblStartDate.Location = new System.Drawing.Point(56, 90);
+            this.lblStartDate.Location = new System.Drawing.Point(62, 69);
             this.lblStartDate.Name = "lblStartDate";
             this.lblStartDate.Size = new System.Drawing.Size(59, 12);
             this.lblStartDate.TabIndex = 3;
@@ -107,14 +109,14 @@
             // 
             // dtpEndDate
             // 
-            this.dtpEndDate.Location = new System.Drawing.Point(480, 84);
+            this.dtpEndDate.Location = new System.Drawing.Point(486, 63);
             this.dtpEndDate.Name = "dtpEndDate";
             this.dtpEndDate.Size = new System.Drawing.Size(200, 21);
             this.dtpEndDate.TabIndex = 2;
             // 
             // dtpStartDate
             // 
-            this.dtpStartDate.Location = new System.Drawing.Point(143, 84);
+            this.dtpStartDate.Location = new System.Drawing.Point(149, 63);
             this.dtpStartDate.Name = "dtpStartDate";
             this.dtpStartDate.Size = new System.Drawing.Size(200, 21);
             this.dtpStartDate.TabIndex = 1;
@@ -126,7 +128,7 @@
             this.pnlTitle.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTitle.Location = new System.Drawing.Point(0, 0);
             this.pnlTitle.Name = "pnlTitle";
-            this.pnlTitle.Size = new System.Drawing.Size(1164, 32);
+            this.pnlTitle.Size = new System.Drawing.Size(1074, 32);
             this.pnlTitle.TabIndex = 0;
             // 
             // label1
@@ -136,7 +138,7 @@
             this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1164, 32);
+            this.label1.Size = new System.Drawing.Size(1074, 32);
             this.label1.TabIndex = 0;
             this.label1.Text = "Search Filter";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -146,10 +148,10 @@
             this.tabMain.Controls.Add(this.tbpDailySequence);
             this.tabMain.Controls.Add(this.tbpHourlySequence);
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabMain.Location = new System.Drawing.Point(0, 159);
+            this.tabMain.Location = new System.Drawing.Point(0, 121);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
-            this.tabMain.Size = new System.Drawing.Size(1164, 612);
+            this.tabMain.Size = new System.Drawing.Size(1074, 650);
             this.tabMain.TabIndex = 1;
             // 
             // tbpDailySequence
@@ -158,19 +160,30 @@
             this.tbpDailySequence.Location = new System.Drawing.Point(4, 22);
             this.tbpDailySequence.Name = "tbpDailySequence";
             this.tbpDailySequence.Padding = new System.Windows.Forms.Padding(3);
-            this.tbpDailySequence.Size = new System.Drawing.Size(1156, 586);
+            this.tbpDailySequence.Size = new System.Drawing.Size(1066, 624);
             this.tbpDailySequence.TabIndex = 0;
             this.tbpDailySequence.Text = "DailySequence";
             this.tbpDailySequence.UseVisualStyleBackColor = true;
             // 
             // dgvDailySequence
             // 
+            this.dgvDailySequence.AllowUserToAddRows = false;
+            this.dgvDailySequence.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Beige;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDailySequence.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDailySequence.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDailySequence.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDailySequence.Location = new System.Drawing.Point(3, 3);
             this.dgvDailySequence.Name = "dgvDailySequence";
+            this.dgvDailySequence.ReadOnly = true;
             this.dgvDailySequence.RowTemplate.Height = 23;
-            this.dgvDailySequence.Size = new System.Drawing.Size(1150, 580);
+            this.dgvDailySequence.Size = new System.Drawing.Size(1060, 618);
             this.dgvDailySequence.TabIndex = 0;
             // 
             // tbpHourlySequence
@@ -179,26 +192,37 @@
             this.tbpHourlySequence.Location = new System.Drawing.Point(4, 22);
             this.tbpHourlySequence.Name = "tbpHourlySequence";
             this.tbpHourlySequence.Padding = new System.Windows.Forms.Padding(3);
-            this.tbpHourlySequence.Size = new System.Drawing.Size(1156, 586);
+            this.tbpHourlySequence.Size = new System.Drawing.Size(1066, 624);
             this.tbpHourlySequence.TabIndex = 1;
             this.tbpHourlySequence.Text = "Hourly Sequence";
             this.tbpHourlySequence.UseVisualStyleBackColor = true;
             // 
             // dgvHourlySequence
             // 
+            this.dgvHourlySequence.AllowUserToAddRows = false;
+            this.dgvHourlySequence.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.Beige;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("굴림", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvHourlySequence.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvHourlySequence.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvHourlySequence.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvHourlySequence.Location = new System.Drawing.Point(3, 3);
             this.dgvHourlySequence.Name = "dgvHourlySequence";
+            this.dgvHourlySequence.ReadOnly = true;
             this.dgvHourlySequence.RowTemplate.Height = 23;
-            this.dgvHourlySequence.Size = new System.Drawing.Size(1150, 580);
+            this.dgvHourlySequence.Size = new System.Drawing.Size(1060, 618);
             this.dgvHourlySequence.TabIndex = 0;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1164, 771);
+            this.ClientSize = new System.Drawing.Size(1074, 771);
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.pnlSearchBar);
             this.Name = "MainForm";

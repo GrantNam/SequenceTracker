@@ -31,6 +31,7 @@ namespace SequenceTracker.Core
 
         internal DataTable _dtDailySequence;
         internal DataTable _dtHourlySequence;
+        internal DataTable _dtCarTypes;
         internal int? _hourlyProdDate;
 
         public Service()
@@ -44,7 +45,7 @@ namespace SequenceTracker.Core
         #endregion
 
         #region EventHandlers
-        internal void OnDailySequenceRequested(Object sender, SearchEventArgs e)
+        internal void OnDailySequenceRequested(object sender, SearchEventArgs e)
         {
             if (e._startDate == null || e._endDate == null | e._endDate < e._startDate)
             {
@@ -69,7 +70,7 @@ namespace SequenceTracker.Core
                 Debug.WriteLine($"{DateTime.Now} | Service.{MethodBase.GetCurrentMethod().Name} | No data returned for given production date [StartDate: {e._startDate} | EndDate: {e._endDate}]");
             }
         }
-        internal void OnHourlySequenceRequested(Object sender, SearchEventArgs e)
+        internal void OnHourlySequenceRequested(object sender, SearchEventArgs e)
         {   
             OracleParameter[] parameters = new OracleParameter[1];
             parameters[0] = new OracleParameter("PRODDATE", e._prodDate);
@@ -86,6 +87,23 @@ namespace SequenceTracker.Core
             else
             {
                 Debug.WriteLine($"{DateTime.Now} | Service.{MethodBase.GetCurrentMethod().Name} | No data returned for given production date {e._prodDate}");
+                return;
+            }
+        }
+        internal void OnCartypesRequested(object sender, EventArgs e)
+        {
+            OracleParameter[] parameters = new OracleParameter[0];
+
+            DataTable dt = new DataTable();
+            dt = OracleManager.Instance.GetData(DataAccessObject.GetCarTypes(), parameters, "WCS");
+
+            if(dt != null)
+            {
+                _dtCarTypes = dt;
+            }
+            else
+            {
+                Debug.WriteLine($"{DateTime.Now} | Service.{MethodBase.GetCurrentMethod().Name} | Unable to get CarTypes Info");
                 return;
             }
         }
