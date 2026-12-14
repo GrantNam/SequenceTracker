@@ -38,7 +38,7 @@
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.pnlTitle = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tbpDailySequence = new System.Windows.Forms.TabPage();
             this.dgvDailySequence = new System.Windows.Forms.DataGridView();
@@ -71,6 +71,7 @@
             // 
             // btnSearch
             // 
+            this.btnSearch.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.btnSearch.Location = new System.Drawing.Point(899, 51);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(133, 50);
@@ -82,9 +83,10 @@
             // chkAutoRefresh
             // 
             this.chkAutoRefresh.AutoSize = true;
+            this.chkAutoRefresh.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.chkAutoRefresh.Location = new System.Drawing.Point(746, 69);
             this.chkAutoRefresh.Name = "chkAutoRefresh";
-            this.chkAutoRefresh.Size = new System.Drawing.Size(96, 16);
+            this.chkAutoRefresh.Size = new System.Drawing.Size(108, 16);
             this.chkAutoRefresh.TabIndex = 5;
             this.chkAutoRefresh.Text = "Auto Refresh";
             this.chkAutoRefresh.UseVisualStyleBackColor = true;
@@ -92,18 +94,20 @@
             // lblEndDate
             // 
             this.lblEndDate.AutoSize = true;
+            this.lblEndDate.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblEndDate.Location = new System.Drawing.Point(396, 69);
             this.lblEndDate.Name = "lblEndDate";
-            this.lblEndDate.Size = new System.Drawing.Size(56, 12);
+            this.lblEndDate.Size = new System.Drawing.Size(64, 12);
             this.lblEndDate.TabIndex = 4;
             this.lblEndDate.Text = "End Date";
             // 
             // lblStartDate
             // 
             this.lblStartDate.AutoSize = true;
+            this.lblStartDate.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblStartDate.Location = new System.Drawing.Point(62, 69);
             this.lblStartDate.Name = "lblStartDate";
-            this.lblStartDate.Size = new System.Drawing.Size(59, 12);
+            this.lblStartDate.Size = new System.Drawing.Size(69, 12);
             this.lblStartDate.TabIndex = 3;
             this.lblStartDate.Text = "Start Date";
             // 
@@ -124,24 +128,25 @@
             // pnlTitle
             // 
             this.pnlTitle.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.pnlTitle.Controls.Add(this.label1);
+            this.pnlTitle.Controls.Add(this.lblTitle);
             this.pnlTitle.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTitle.Location = new System.Drawing.Point(0, 0);
             this.pnlTitle.Name = "pnlTitle";
             this.pnlTitle.Size = new System.Drawing.Size(1074, 32);
             this.pnlTitle.TabIndex = 0;
             // 
-            // label1
+            // lblTitle
             // 
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("굴림", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1074, 32);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Search Filter";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(123)))), ((int)(((byte)(157)))));
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTitle.Font = new System.Drawing.Font("굴림", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(1074, 32);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "Search Filter";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tabMain
             // 
@@ -157,6 +162,7 @@
             // tbpDailySequence
             // 
             this.tbpDailySequence.Controls.Add(this.dgvDailySequence);
+            this.tbpDailySequence.Font = new System.Drawing.Font("굴림", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.tbpDailySequence.Location = new System.Drawing.Point(4, 22);
             this.tbpDailySequence.Name = "tbpDailySequence";
             this.tbpDailySequence.Padding = new System.Windows.Forms.Padding(3);
@@ -252,7 +258,7 @@
         private System.Windows.Forms.DateTimePicker dtpEndDate;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.Panel pnlTitle;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.DataGridView dgvDailySequence;
         private System.Windows.Forms.DataGridView dgvHourlySequence;
     }
